@@ -1,0 +1,142 @@
+LIBRARY ieee;
+USE ieee.std_logic_1164.all;
+USE ieee.std_logic_unsigned.all;  -- como no PDF (permite + e - em std_logic_vector)
+
+ENTITY alu_252 IS
+  PORT (
+    a_in   : IN  STD_LOGIC_VECTOR(7 DOWNTO 0);
+    b_in   : IN  STD_LOGIC_VECTOR(7 DOWNTO 0);
+    c_in   : IN  STD_LOGIC;
+    op_sel : IN  STD_LOGIC_VECTOR(3 DOWNTO 0);
+
+    r_out  : OUT STD_LOGIC_VECTOR(7 DOWNTO 0);
+    c_out  : OUT STD_LOGIC;
+    z_out  : OUT STD_LOGIC;
+    v_out  : OUT STD_LOGIC
+  );
+END ENTITY;
+
+ARCHITECTURE arch OF alu_252 IS
+  SIGNAL aux9 : STD_LOGIC_VECTOR(8 DOWNTO 0); -- 9 bits p/ carry (igual alu_3 do PDF)
+  SIGNAL r    : STD_LOGIC_VECTOR(7 DOWNTO 0);
+  SIGNAL c    : STD_LOGIC;
+  SIGNAL v    : STD_LOGIC;
+BEGIN
+
+  process(all)
+    variable a9 : STD_LOGIC_VECTOR(8 downto 0);
+    variable b9 : STD_LOGIC_VECTOR(8 downto 0);
+    variable s8 : STD_LOGIC_VECTOR(7 downto 0);
+  begin
+    a9 := '0' & a_in;
+    b9 := '0' & b_in;
+
+    -- defaults
+    aux9 <= (others => '0');
+    r    <= (others => '0');
+    c    <= '0';
+    v    <= '0';
+
+    if op_sel(3) = '0' then
+      -- ========= Grupo imediato / lógico / aritmético =========
+      case op_sel(2 downto 0) is
+        when "000" =>  -- MOVI
+          aux9 <= '0' & b_in;
+
+        when "001" =>  -- ORI
+          aux9 <= '0' & (a_in OR b_in);
+
+        when "010" =>  -- ANDI
+          aux9 <= '0' & (a_in AND b_in);
+
+        when "011" =>  -- XORI
+          aux9 <= '0' & (a_in XOR b_in);
+
+        when "100" =>  -- ADDCI = A + B + C
+          if c_in = '1' then
+            aux9 <= a9 + b9 + 1;
+          else
+            aux9 <= a9 + b9;
+          end if;
+
+        when "101" =>  -- ADDI = A + B
+          aux9 <= a9 + b9;
+
+        when "110" =>  -- SUBCI = A - B
+          aux9 <= a9 - b9;
+
+        when others => -- "111" SUBI = A - B - C
+          if c_in = '1' then
+            aux9 <= a9 - b9 - 1;
+          else
+            aux9 <= a9 - b9;
+          end if;
+      end case;
+
+      r <= aux9(7 downto 0);
+      c <= aux9(8);
+
+      -- overflow (V) só faz sentido em add/sub (se você não usar V, pode manter '0')
+      -- detecção simples por sinal (bit 7):
+      if (op_sel(2 downto 1) = "10") or (op_sel(2 downto 1) = "11") then
+        -- para add (100/101): se A7=B7 e R7!=A7 => overflow
+        if (op_sel(2) = '1') and (op_sel(1) = '0') then
+          v <= '1' when (a_in(7) = b_in(7)) and (r(7) /= a_in(7)) else '0';
+        -- para sub (110/111): se A7!=B7 e R7!=A7 => overflow
+        else
+          v <= '1' when (a_in(7) /= b_in(7)) and (r(7) /= a_in(7)) else '0';
+        end if;
+      end if;
+
+    else
+      -- ========= Grupo NOT / shift / rotate =========
+      case op_sel(2 downto 0) is
+        when "000" =>  -- NOT (C inalterado)
+          r <= NOT a_in;
+          c <= c_in;
+          v <= '0';
+
+        when "001" =>  -- SLL
+          r <= a_in(6 downto 0) & '0';
+          c <= a_in(7);
+
+        when "010" =>  -- SRL
+          r <= '0' & a_in(7 downto 1);
+          c <= a_in(0);
+
+        when "011" =>  -- SRA
+          r <= a_in(7) & a_in(7 downto 1);
+          c <= a_in(0);
+
+        when "100" =>  -- RLC (through carry)
+          r <= a_in(6 downto 0) & c_in;
+          c <= a_in(7);
+
+        when "101" =>  -- RRC (through carry)
+          r <= c_in & a_in(7 downto 1);
+          c <= a_in(0);
+
+        when "110" =>  -- RL
+          r <= a_in(6 downto 0) & a_in(7);
+          c <= a_in(7);
+
+        when others => -- "111" RR
+          r <= a_in(0) & a_in(7 downto 1);
+          c <= a_in(0);
+      end case;
+    end if;
+
+    -- Z = 1 se resultado == 0 (igual exemplos do PDF)
+    if r = "00000000" then
+      z_out <= '1';
+    else
+      z_out <= '0';
+    end if;
+
+  end process;
+
+  r_out <= r;
+  c_out <= c;
+  v_out <= v;
+
+END ARCHITECTURE;

@@ -1,0 +1,49 @@
+LIBRARY ieee;
+USE ieee.std_logic_1164.all;
+
+ENTITY tb_alu IS
+END ENTITY;
+
+ARCHITECTURE sim OF tb_alu IS
+  SIGNAL a_in   : STD_LOGIC_VECTOR(7 DOWNTO 0);
+  SIGNAL b_in   : STD_LOGIC_VECTOR(7 DOWNTO 0);
+  SIGNAL c_in   : STD_LOGIC;
+  SIGNAL op_sel : STD_LOGIC_VECTOR(3 DOWNTO 0);
+
+  SIGNAL r_out  : STD_LOGIC_VECTOR(7 DOWNTO 0);
+  SIGNAL c_out  : STD_LOGIC;
+  SIGNAL z_out  : STD_LOGIC;
+  SIGNAL v_out  : STD_LOGIC;
+BEGIN
+  UUT: ENTITY work.alu
+    PORT MAP (
+      a_in   => a_in,
+      b_in   => b_in,
+      c_in   => c_in,
+      op_sel => op_sel,
+      r_out  => r_out,
+      c_out  => c_out,
+      z_out  => z_out,
+      v_out  => v_out
+    );
+
+  PROCESS
+  BEGIN
+    -- valores iniciais
+    a_in   <= (others => '0');
+    b_in   <= (others => '0');
+    c_in   <= '0';
+    op_sel <= (others => '0');
+    WAIT FOR 10 ns;
+
+    -- SLL: op_sel(3)=1 (grupo shift/rotate) e op=001 => 1001
+    -- a_in = 10000001 (0x81)
+    a_in   <= "10000001";
+    b_in   <= (others => '0');  -- não usado
+    c_in   <= '0';              -- não usado no SLL
+    op_sel <= "1001";
+    WAIT FOR 10 ns;
+
+    WAIT;
+  END PROCESS;
+END ARCHITECTURE;
