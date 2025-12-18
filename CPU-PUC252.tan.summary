@@ -5,9 +5,9 @@ Timing Analyzer Summary
 Type           : Worst-case tsu
 Slack          : N/A
 Required Time  : None
-Actual Time    : 5.275 ns
-From           : wr_ena
-To             : regf[0][7]
+Actual Time    : 5.234 ns
+From           : stack_in[0]
+To             : mem_stack[8][0]
 From Clock     : --
 To Clock       : clk_in
 Failed Paths   : 0
@@ -15,30 +15,30 @@ Failed Paths   : 0
 Type           : Worst-case tco
 Slack          : N/A
 Required Time  : None
-Actual Time    : 11.471 ns
-From           : regf[1][1]
-To             : b_do[1]
+Actual Time    : 10.114 ns
+From           : dout[7]
+To             : stack_out[7]
 From Clock     : clk_in
-To Clock       : --
-Failed Paths   : 0
-
-Type           : Worst-case tpd
-Slack          : N/A
-Required Time  : None
-Actual Time    : 14.029 ns
-From           : b_sel[0]
-To             : b_do[1]
-From Clock     : --
 To Clock       : --
 Failed Paths   : 0
 
 Type           : Worst-case th
 Slack          : N/A
 Required Time  : None
-Actual Time    : -0.309 ns
-From           : a_sel[1]
-To             : regf[0][6]
+Actual Time    : -0.787 ns
+From           : stack_pop
+To             : mem_stack[3][8]
 From Clock     : --
+To Clock       : clk_in
+Failed Paths   : 0
+
+Type           : Clock Setup: 'clk_in'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 181.36 MHz ( period = 5.514 ns )
+From           : top[2]
+To             : dout[9]
+From Clock     : clk_in
 To Clock       : clk_in
 Failed Paths   : 0
 
