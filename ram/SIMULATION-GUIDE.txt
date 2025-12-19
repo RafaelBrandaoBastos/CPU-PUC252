@@ -1,0 +1,169 @@
+============================================================
+SIMULAÇÃO DA MEMÓRIA RAM 512×8 (RAM_512x8_252)
+ESPECIFICAÇÕES E VETORES DE TESTE (BINÁRIO)
+============================================================
+
+Clock:
+- clk alterna conforme definido no testbench
+- Escrita ocorre na BORDA DE SUBIDA do clock
+- Leitura NÃO utiliza clock (combinacional)
+
+Controle da RAM:
+- mem_en = 1 → RAM habilitada
+- mem_en = 0 → RAM em idle (barramento em alta impedância)
+- r_nwr  = 0 → WRITE (escrita)
+- r_nwr  = 1 → READ  (leitura)
+
+Largura:
+- Endereço: 9 bits (abus[8..0]) → 0 a 511
+- Dados: 8 bits (dio[7..0])
+- Valores mostrados em binário
+
+------------------------------------------------------------
+LISTA DE MOMENTOS DE TESTE
+------------------------------------------------------------
+
+MOMENTO 1 (0–20 ns) — RESET ATIVO
+--------------------------------
+COLOCAR:
+  clk        = 0
+  nrst       = 0
+  mem_en     = 0
+  r_nwr      = 0
+  abus       = 000000000
+  dio        = ZZZZZZZZ
+
+O QUE ISSO SIGNIFICA:
+  A memória está em reset.
+  Todo o conteúdo interno da RAM é zerado.
+
+ESPERADO:
+  RAM[0..511] = 00000000
+  dio         = ZZZZZZZZ
+
+------------------------------------------------------------
+
+MOMENTO 2 (20–30 ns) — SAÍDA DO RESET
+------------------------------------
+COLOCAR:
+  nrst       = 1
+  mem_en     = 0
+  r_nwr      = 0
+  abus       = 000000000
+  dio        = ZZZZZZZZ
+
+O QUE ISSO SIGNIFICA:
+  A RAM sai do reset e fica pronta para operação,
+  porém ainda desabilitada (idle).
+
+ESPERADO:
+  dio         = ZZZZZZZZ
+
+------------------------------------------------------------
+
+MOMENTO 3 (30–40 ns) — PREPARAÇÃO PARA ESCRITA
+----------------------------------------------
+COLOCAR:
+  nrst       = 1
+  mem_en     = 1
+  r_nwr      = 0        (WRITE)
+  abus       = 000000101   (endereço 5)
+  dio        = 10101010    (dado a escrever)
+  clk        = 0
+
+O QUE ISSO SIGNIFICA:
+  Os sinais de escrita estão preparados.
+  Nenhuma escrita ocorreu ainda (sem borda de clock).
+
+ESPERADO:
+  RAM[5]     = ainda não alterado
+
+------------------------------------------------------------
+
+MOMENTO 4 (40–50 ns) — ESCRITA NA RAM
+------------------------------------
+COLOCAR:
+  clk        = 0 → 1 → 0   (pulso de clock)
+
+O QUE ISSO SIGNIFICA:
+  Na borda de subida do clock, o dado presente em dio
+  é armazenado no endereço indicado por abus.
+
+ESPERADO (após a borda):
+  RAM[5]     = 10101010
+
+------------------------------------------------------------
+
+MOMENTO 5 (50–60 ns) — PREPARAÇÃO PARA LEITURA
+----------------------------------------------
+COLOCAR:
+  mem_en     = 1
+  r_nwr      = 1        (READ)
+  abus       = 000000101
+  dio        = ZZZZZZZZ
+  clk        = qualquer valor
+
+O QUE ISSO SIGNIFICA:
+  A RAM entra em modo leitura.
+  O barramento dio é liberado pelo testbench.
+
+ESPERADO:
+  dio[7..0]~result = 10101010
+  dio (estímulo)   = ZZZZZZZZ
+
+------------------------------------------------------------
+
+MOMENTO 6 (60–70 ns) — LEITURA VÁLIDA
+------------------------------------
+COLOCAR:
+  mem_en     = 1
+  r_nwr      = 1
+  abus       = 000000101
+  dio        = ZZZZZZZZ
+
+O QUE ISSO SIGNIFICA:
+  A leitura ocorre de forma combinacional.
+  A RAM dirige o barramento com o dado armazenado.
+
+ESPERADO:
+  dio[7..0]~result = 10101010
+
+------------------------------------------------------------
+
+MOMENTO 7 (70–80 ns) — RAM EM IDLE
+---------------------------------
+COLOCAR:
+  mem_en     = 0
+  r_nwr      = 1
+  abus       = 000000101
+  dio        = ZZZZZZZZ
+
+O QUE ISSO SIGNIFICA:
+  A RAM é desabilitada.
+  O conteúdo permanece armazenado internamente,
+  mas não aparece no barramento.
+
+ESPERADO:
+  dio         = ZZZZZZZZ
+  RAM[5]      = 10101010   (mantido internamente)
+
+------------------------------------------------------------
+
+MOMENTO 8 (80–90 ns) — NOVA LEITURA (CONFIRMAÇÃO)
+-------------------------------------------------
+COLOCAR:
+  mem_en     = 1
+  r_nwr      = 1
+  abus       = 000000101
+  dio        = ZZZZZZZZ
+
+O QUE ISSO SIGNIFICA:
+  A RAM volta a ser habilitada para leitura,
+  sem necessidade de nova escrita.
+
+ESPERADO:
+  dio[7..0]~result = 10101010
+
+------------------------------------------------------------
+FIM DA SIMULAÇÃO
+------------------------------------------------------------

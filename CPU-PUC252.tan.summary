@@ -5,41 +5,41 @@ Timing Analyzer Summary
 Type           : Worst-case tsu
 Slack          : N/A
 Required Time  : None
-Actual Time    : 5.234 ns
-From           : stack_in[0]
-To             : mem_stack[8][0]
+Actual Time    : 10.341 ns
+From           : port_b[5]
+To             : ram:inst1|ram[223][5]
 From Clock     : --
-To Clock       : clk_in
+To Clock       : clk
 Failed Paths   : 0
 
 Type           : Worst-case tco
 Slack          : N/A
 Required Time  : None
-Actual Time    : 10.114 ns
-From           : dout[7]
-To             : stack_out[7]
-From Clock     : clk_in
+Actual Time    : 18.063 ns
+From           : reg_bank:inst4|regf[2][3]
+To             : alu_r_out[5]
+From Clock     : clk
 To Clock       : --
 Failed Paths   : 0
 
 Type           : Worst-case th
 Slack          : N/A
 Required Time  : None
-Actual Time    : -0.787 ns
-From           : stack_pop
-To             : mem_stack[3][8]
+Actual Time    : -5.887 ns
+From           : port_a[3]
+To             : ram:inst1|ram[436][3]
 From Clock     : --
-To Clock       : clk_in
+To Clock       : clk
 Failed Paths   : 0
 
-Type           : Clock Setup: 'clk_in'
+Type           : Clock Setup: 'clk'
 Slack          : N/A
 Required Time  : None
-Actual Time    : 181.36 MHz ( period = 5.514 ns )
-From           : top[2]
-To             : dout[9]
-From Clock     : clk_in
-To Clock       : clk_in
+Actual Time    : 57.62 MHz ( period = 17.355 ns )
+From           : my_rom_2k_16:inst44|altsyncram:altsyncram_component|altsyncram_ob71:auto_generated|q_a[2]
+To             : ram:inst1|ram[371][2]
+From Clock     : clk
+To Clock       : clk
 Failed Paths   : 0
 
 Type           : Total number of failed paths

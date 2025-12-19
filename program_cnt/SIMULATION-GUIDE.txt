@@ -1,0 +1,153 @@
+============================================================
+SIMULAÇÃO DO PROGRAM COUNTER (PROG_CNT_252)
+ESPECIFICAÇÕES E VETORES DE TESTE (BINÁRIO)
+============================================================
+
+Clock:
+- clk_in alterna a cada 10 ns
+- Borda de subida em: 10 ns, 30 ns, 50 ns, ...
+
+Controle do PC (pc_ctrl[1..0]):
+00 — Incrementa PC (PC ← PC + 1)
+01 — Carrega new_pc_in (JMP / CALL)
+10 — Carrega from_stack (RET)
+11 — Mantém PC
+
+Largura:
+- PC: 11 bits (pc_out[10..0])
+- Endereços mostrados em binário
+
+------------------------------------------------------------
+LISTA DE MOMENTOS DE TESTE
+------------------------------------------------------------
+
+MOMENTO 1 (0–20 ns) — RESET ATIVO
+--------------------------------
+COLOCAR:
+  clk_in      = 0 → 1 em 10 ns
+  nrst        = 0
+  pc_ctrl     = 00
+  new_pc_in   = 00000000000
+  from_stack  = 00000000000
+
+O QUE ISSO SIGNIFICA:
+  O reset está ativo. Na primeira borda de subida,
+  o PC é forçado para zero, independentemente do controle.
+
+ESPERADO (após 10 ns):
+  pc_out       = 00000000000
+  next_pc_out  = 00000000001
+
+------------------------------------------------------------
+
+MOMENTO 2 (20–40 ns) — SAÍDA DO RESET / PRIMEIRO FETCH
+------------------------------------------------------
+COLOCAR:
+  nrst        = 1
+  pc_ctrl     = 00   (incrementa)
+  new_pc_in   = XXXXXXXXXXX
+  from_stack  = XXXXXXXXXXX
+
+O QUE ISSO SIGNIFICA:
+  O processador sai do reset e executa o fluxo normal,
+  avançando para a próxima instrução.
+
+ESPERADO (após 30 ns):
+  pc_out       = 00000000001
+  next_pc_out  = 00000000010
+
+------------------------------------------------------------
+
+MOMENTO 3 (40–60 ns) — INCREMENTO NORMAL
+----------------------------------------
+COLOCAR:
+  pc_ctrl     = 00
+
+O QUE ISSO SIGNIFICA:
+  Continuação da execução sequencial do programa.
+
+ESPERADO (após 50 ns):
+  pc_out       = 00000000010
+  next_pc_out  = 00000000011
+
+------------------------------------------------------------
+
+MOMENTO 4 (60–80 ns) — DESVIO / CALL
+-----------------------------------
+COLOCAR:
+  pc_ctrl     = 01   (carrega new_pc_in)
+  new_pc_in   = 00100100000   (exemplo: 0x120)
+  from_stack  = XXXXXXXXXXX
+
+O QUE ISSO SIGNIFICA:
+  Simula um JMP ou CALL.
+  O PC recebe diretamente o endereço da instrução.
+
+ESPERADO (após 70 ns):
+  pc_out       = 00100100000
+  next_pc_out  = 00100100001
+
+------------------------------------------------------------
+
+MOMENTO 5 (80–100 ns) — EXECUÇÃO APÓS DESVIO
+--------------------------------------------
+COLOCAR:
+  pc_ctrl     = 00   (incrementa)
+
+O QUE ISSO SIGNIFICA:
+  Após o salto, a execução volta ao modo sequencial.
+
+ESPERADO (após 90 ns):
+  pc_out       = 00100100001
+  next_pc_out  = 00100100010
+
+------------------------------------------------------------
+
+MOMENTO 6 (100–120 ns) — RET (RETORNO DE SUB-ROTINA)
+---------------------------------------------------
+COLOCAR:
+  pc_ctrl     = 10   (carrega from_stack)
+  from_stack  = 00001010101   (exemplo: 0x055)
+  new_pc_in   = XXXXXXXXXXX
+
+O QUE ISSO SIGNIFICA:
+  Simula a instrução RET.
+  O PC recebe o endereço salvo anteriormente na pilha.
+
+ESPERADO (após 110 ns):
+  pc_out       = 00001010101
+  next_pc_out  = 00001010110
+
+------------------------------------------------------------
+
+MOMENTO 7 (120–140 ns) — MANTÉM PC
+---------------------------------
+COLOCAR:
+  pc_ctrl     = 11   (mantém)
+  new_pc_in   = qualquer
+  from_stack  = qualquer
+
+O QUE ISSO SIGNIFICA:
+  Nenhuma alteração do PC ocorre neste ciclo.
+
+ESPERADO (após 130 ns):
+  pc_out       = 00001010101   (inalterado)
+  next_pc_out  = 00001010110
+
+------------------------------------------------------------
+
+MOMENTO 8 (140–160 ns) — VOLTA AO FLUXO NORMAL
+----------------------------------------------
+COLOCAR:
+  pc_ctrl     = 00   (incrementa)
+
+O QUE ISSO SIGNIFICA:
+  Execução sequencial continua normalmente após RET.
+
+ESPERADO (após 150 ns):
+  pc_out       = 00001010110
+  next_pc_out  = 00001010111
+
+------------------------------------------------------------
+FIM DA SIMULAÇÃO
+------------------------------------------------------------

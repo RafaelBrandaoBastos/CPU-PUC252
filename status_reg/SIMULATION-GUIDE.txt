@@ -1,0 +1,194 @@
+======Guia de teste por: Rafael======
+SIMULAÇÃO DO REGISTRADOR DE STATUS (STATUS_REG_252)
+ESPECIFICAÇÕES E VETORES DE TESTE (BINÁRIO)
+
+Clock:
+- clk_in com período de 20 ns
+- clk_in inicia em 0
+- Borda de subida em: 10 ns, 30 ns, 50 ns, 70 ns, ...
+- Escrita ocorre SOMENTE na BORDA DE SUBIDA do clock
+
+Reset:
+- nrst é assíncrono e ativo em nível baixo
+- nrst = 0 força todas as flags para zero
+- nrst = 1 permite operação normal
+
+Flags de status:
+- c_flag → Carry
+- z_flag → Zero
+- v_flag → Overflow
+
+Entradas:
+- c_flag_in, z_flag_in, v_flag_in → valores a serem armazenados
+- c_flag_wr_ena, z_flag_wr_ena, v_flag_wr_ena → habilitam escrita individual
+
+Saídas:
+- c_flag_out, z_flag_out, v_flag_out → valores armazenados no registrador
+
+------------------------------------------------------------
+LISTA DE MOMENTOS DE TESTE
+------------------------------------------------------------
+
+MOMENTO 1 (0–20 ns) — RESET ATIVO
+--------------------------------
+COLOCAR:
+  clk_in          = 0 (sobe em 10 ns)
+  nrst            = 0
+  c_flag_in       = 0
+  z_flag_in       = 0
+  v_flag_in       = 0
+  c_flag_wr_ena   = 0
+  z_flag_wr_ena   = 0
+  v_flag_wr_ena   = 0
+
+O QUE ISSO SIGNIFICA:
+  O registrador de status está em reset.
+  Na primeira borda de subida do clock,
+  todas as flags são forçadas para zero.
+
+ESPERADO (após 10 ns):
+  c_flag_out = 0
+  z_flag_out = 0
+  v_flag_out = 0
+
+------------------------------------------------------------
+
+MOMENTO 2 (20–40 ns) — SAÍDA DO RESET (SEM ESCRITA)
+--------------------------------------------------
+COLOCAR:
+  clk_in          = 0 (sobe em 30 ns)
+  nrst            = 1
+  c_flag_in       = 1
+  z_flag_in       = 1
+  v_flag_in       = 1
+  c_flag_wr_ena   = 0
+  z_flag_wr_ena   = 0
+  v_flag_wr_ena   = 0
+
+O QUE ISSO SIGNIFICA:
+  O circuito sai do reset, mas nenhuma escrita ocorre
+  porque todos os enables estão desativados.
+
+ESPERADO (após 30 ns):
+  c_flag_out = 0
+  z_flag_out = 0
+  v_flag_out = 0
+
+------------------------------------------------------------
+
+MOMENTO 3 (40–60 ns) — ESCRITA APENAS DO CARRY
+---------------------------------------------
+COLOCAR:
+  clk_in          = 0 (sobe em 50 ns)
+  nrst            = 1
+  c_flag_in       = 1
+  z_flag_in       = 1
+  v_flag_in       = 1
+  c_flag_wr_ena   = 1
+  z_flag_wr_ena   = 0
+  v_flag_wr_ena   = 0
+
+O QUE ISSO SIGNIFICA:
+  Apenas a flag Carry está habilitada para escrita.
+  Z e V devem permanecer inalteradas.
+
+ESPERADO (após 50 ns):
+  c_flag_out = 1
+  z_flag_out = 0
+  v_flag_out = 0
+
+------------------------------------------------------------
+
+MOMENTO 4 (60–80 ns) — ESCRITA APENAS DO ZERO
+--------------------------------------------
+COLOCAR:
+  clk_in          = 0 (sobe em 70 ns)
+  nrst            = 1
+  c_flag_in       = 0
+  z_flag_in       = 1
+  v_flag_in       = 1
+  c_flag_wr_ena   = 0
+  z_flag_wr_ena   = 1
+  v_flag_wr_ena   = 0
+
+O QUE ISSO SIGNIFICA:
+  Apenas a flag Zero é atualizada.
+  Carry e Overflow devem ser preservadas.
+
+ESPERADO (após 70 ns):
+  c_flag_out = 1
+  z_flag_out = 1
+  v_flag_out = 0
+
+------------------------------------------------------------
+
+MOMENTO 5 (80–100 ns) — NENHUMA ESCRITA (PROTEÇÃO)
+-------------------------------------------------
+COLOCAR:
+  clk_in          = 0 (sobe em 90 ns)
+  nrst            = 1
+  c_flag_in       = 0
+  z_flag_in       = 0
+  v_flag_in       = 0
+  c_flag_wr_ena   = 0
+  z_flag_wr_ena   = 0
+  v_flag_wr_ena   = 0
+
+O QUE ISSO SIGNIFICA:
+  Mesmo alterando os valores de entrada,
+  nenhuma flag deve ser modificada.
+
+ESPERADO (após 90 ns):
+  c_flag_out = 1
+  z_flag_out = 1
+  v_flag_out = 0
+
+------------------------------------------------------------
+
+MOMENTO 6 (100–120 ns) — ESCRITA SIMULTÂNEA EM Z E V
+---------------------------------------------------
+COLOCAR:
+  clk_in          = 0 (sobe em 110 ns)
+  nrst            = 1
+  c_flag_in       = 0
+  z_flag_in       = 0
+  v_flag_in       = 1
+  c_flag_wr_ena   = 0
+  z_flag_wr_ena   = 1
+  v_flag_wr_ena   = 1
+
+O QUE ISSO SIGNIFICA:
+  Zero é limpo e Overflow é setado no mesmo ciclo.
+  Carry deve permanecer inalterado.
+
+ESPERADO (após 110 ns):
+  c_flag_out = 1
+  z_flag_out = 0
+  v_flag_out = 1
+
+------------------------------------------------------------
+
+MOMENTO 7 (120–140 ns) — ESCRITA TOTAL (C, Z e V)
+------------------------------------------------
+COLOCAR:
+  clk_in          = 0 (sobe em 130 ns)
+  nrst            = 1
+  c_flag_in       = 0
+  z_flag_in       = 1
+  v_flag_in       = 0
+  c_flag_wr_ena   = 1
+  z_flag_wr_ena   = 1
+  v_flag_wr_ena   = 1
+
+O QUE ISSO SIGNIFICA:
+  Todas as flags são atualizadas simultaneamente
+  na mesma borda de subida do clock.
+
+ESPERADO (após 130 ns):
+  c_flag_out = 0
+  z_flag_out = 1
+  v_flag_out = 0
+
+------------------------------------------------------------
+FIM DA SIMULAÇÃO
+------------------------------------------------------------

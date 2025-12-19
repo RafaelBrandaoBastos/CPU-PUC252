@@ -1,0 +1,226 @@
+============================================================
+SIMULAÇÃO DO BANCO DE REGISTRADORES (REG_BANK_252)
+ESPECIFICAÇÕES E VETORES DE TESTE (BINÁRIO)
+============================================================
+
+Clock:
+- clk_in alterna conforme definido no testbench
+- Escrita ocorre na BORDA DE SUBIDA do clock
+- Leitura é COMBINACIONAL (independente do clock)
+
+Banco de Registradores:
+- 4 registradores de 8 bits: R0, R1, R2, R3
+- a_sel seleciona o registrador da porta A (RA)
+- b_sel seleciona o registrador da porta B (RB)
+- Escrita sempre ocorre no registrador selecionado por a_sel
+- wr_ena = 1 → escrita habilitada
+- wr_ena = 0 → nenhuma escrita
+
+Saídas:
+- a_do   → conteúdo do registrador selecionado por a_sel
+- b_do   → conteúdo do registrador selecionado por b_sel
+- r2_out → conteúdo completo de R2
+- r3_out → bits (2..0) de R3
+
+------------------------------------------------------------
+LISTA DE MOMENTOS DE TESTE
+------------------------------------------------------------
+
+MOMENTO 1 (0–20 ns) — RESET ATIVO
+--------------------------------
+COLOCAR:
+  clk_in     = 0 (sobe em 10 ns)
+  nrst       = 0
+  wr_ena     = 0
+  d          = 00000000
+  a_sel      = 00
+  b_sel      = 01
+
+O QUE ISSO SIGNIFICA:
+  O banco de registradores está em reset.
+  Na primeira borda de subida do clock, todos os registradores
+  são forçados para zero.
+
+ESPERADO (após 10 ns):
+  R0 = 00000000
+  R1 = 00000000
+  R2 = 00000000
+  R3 = 00000000
+  a_do   = 00000000
+  b_do   = 00000000
+  r2_out = 00000000
+  r3_out = 000
+
+------------------------------------------------------------
+
+MOMENTO 2 (20–40 ns) — SAÍDA DO RESET (SEM ESCRITA)
+--------------------------------------------------
+COLOCAR:
+  clk_in     = 0 (sobe em 30 ns)
+  nrst       = 1
+  wr_ena     = 0
+  d          = 11111111
+  a_sel      = 00
+  b_sel      = 10
+
+O QUE ISSO SIGNIFICA:
+  O banco sai do reset, mas nenhuma escrita ocorre,
+  pois wr_ena está desativado.
+
+ESPERADO (após 30 ns):
+  R0 = 00000000
+  R1 = 00000000
+  R2 = 00000000
+  R3 = 00000000
+  a_do   = 00000000   (R0)
+  b_do   = 00000000   (R2)
+
+------------------------------------------------------------
+
+MOMENTO 3 (40–60 ns) — ESCRITA EM R0
+-----------------------------------
+COLOCAR:
+  clk_in     = 0 (sobe em 50 ns)
+  nrst       = 1
+  wr_ena     = 1
+  d          = 00010010   (0x12)
+  a_sel      = 00
+  b_sel      = 00
+
+O QUE ISSO SIGNIFICA:
+  Na borda de subida do clock, o valor presente em d
+  é armazenado no registrador R0.
+
+ESPERADO (após 50 ns):
+  R0 = 00010010
+  a_do = 00010010
+  b_do = 00010010
+
+------------------------------------------------------------
+
+MOMENTO 4 (60–80 ns) — ESCRITA EM R1
+-----------------------------------
+COLOCAR:
+  clk_in     = 0 (sobe em 70 ns)
+  nrst       = 1
+  wr_ena     = 1
+  d          = 10100101   (0xA5)
+  a_sel      = 01
+  b_sel      = 00
+
+O QUE ISSO SIGNIFICA:
+  O valor em d é escrito em R1.
+  A porta B continua lendo R0.
+
+ESPERADO (após 70 ns):
+  R1 = 10100101
+  a_do = 10100101   (R1)
+  b_do = 00010010   (R0)
+
+------------------------------------------------------------
+
+MOMENTO 5 (80–100 ns) — ESCRITA EM R2
+------------------------------------
+COLOCAR:
+  clk_in     = 0 (sobe em 90 ns)
+  nrst       = 1
+  wr_ena     = 1
+  d          = 01011100   (0x5C)
+  a_sel      = 10
+  b_sel      = 01
+
+O QUE ISSO SIGNIFICA:
+  O valor é escrito em R2.
+  A porta B lê R1.
+
+ESPERADO (após 90 ns):
+  R2 = 01011100
+  a_do   = 01011100
+  b_do   = 10100101
+  r2_out = 01011100
+
+------------------------------------------------------------
+
+MOMENTO 6 (100–120 ns) — ESCRITA EM R3
+-------------------------------------
+COLOCAR:
+  clk_in     = 0 (sobe em 110 ns)
+  nrst       = 1
+  wr_ena     = 1
+  d          = 00001011   (0x0B)
+  a_sel      = 11
+  b_sel      = 10
+
+O QUE ISSO SIGNIFICA:
+  O valor é escrito em R3.
+  Apenas os bits (2..0) aparecem em r3_out.
+
+ESPERADO (após 110 ns):
+  R3 = 00001011
+  a_do   = 00001011
+  b_do   = 01011100
+  r3_out = 011
+
+------------------------------------------------------------
+
+MOMENTO 7 (120–140 ns) — LEITURA CRUZADA (SEM ESCRITA)
+------------------------------------------------------
+COLOCAR:
+  clk_in     = 0 (sobe em 130 ns)
+  nrst       = 1
+  wr_ena     = 0
+  d          = 11110000
+  a_sel      = 00
+  b_sel      = 11
+
+O QUE ISSO SIGNIFICA:
+  Nenhuma escrita ocorre.
+  Apenas leitura combinacional dos registradores.
+
+ESPERADO:
+  a_do = 00010010   (R0)
+  b_do = 00001011   (R3)
+
+------------------------------------------------------------
+
+MOMENTO 8 (140–160 ns) — TESTE DE PROTEÇÃO (wr_ena = 0)
+------------------------------------------------------
+COLOCAR:
+  clk_in     = 0 (sobe em 150 ns)
+  nrst       = 1
+  wr_ena     = 0
+  d          = 11111111
+  a_sel      = 10
+  b_sel      = 10
+
+O QUE ISSO SIGNIFICA:
+  Mesmo apontando para R2, nenhuma escrita ocorre
+  pois wr_ena está desativado.
+
+ESPERADO (após 150 ns):
+  R2 permanece = 01011100
+  a_do = 01011100
+  b_do = 01011100
+
+------------------------------------------------------------
+
+MOMENTO 9 (160–180 ns) — CONFIRMAÇÃO DO DESTINO DA ESCRITA
+---------------------------------------------------------
+COLOCAR:
+  clk_in     = 0 (sobe em 170 ns)
+  nrst       = 1
+  wr_ena     = 1
+  d          = 00111100   (0x3C)
+  a_sel      = 01
+  b_sel      = 10
+
+O QUE ISSO SIGNIFICA:
+  A escrita ocorre SOMENTE no registrador selecionado
+  por a_sel (R1), independentemente de b_sel.
+
+ESPERADO (após 170 ns):
+  R1 = 00111100
+  a_do = 00111100
+  b_do = 01011100
+  r2_out = 01011100
+  r3_out = 011

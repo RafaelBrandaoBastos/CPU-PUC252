@@ -1,0 +1,6 @@
+
+State Machine - |CPU-PUC252|control:inst5|pres_state
+Name pres_state.st_exec pres_state.st_fetch_only pres_state.st_rst 
+pres_state.st_rst 0 0 0 
+pres_state.st_fetch_only 0 1 1 
+pres_state.st_exec 1 0 1 

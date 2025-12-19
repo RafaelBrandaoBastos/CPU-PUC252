@@ -1,5 +1,5 @@
 Analysis & Synthesis report for CPU-PUC252
-Thu Dec 18 13:51:18 2025
+Thu Dec 18 22:41:53 2025
 Quartus II Version 9.1 Build 350 03/24/2010 Service Pack 2 SJ Web Edition
 
 
@@ -13,10 +13,19 @@ Quartus II Version 9.1 Build 350 03/24/2010 Service Pack 2 SJ Web Edition
   5. Analysis & Synthesis Source Files Read
   6. Analysis & Synthesis Resource Usage Summary
   7. Analysis & Synthesis Resource Utilization by Entity
-  8. General Register Statistics
-  9. Multiplexer Restructuring Statistics (Restructuring Performed)
- 10. Parameter Settings for User Entity Instance: Top-level Entity: |stack
- 11. Analysis & Synthesis Messages
+  8. Analysis & Synthesis RAM Summary
+  9. State Machine - |CPU-PUC252|control:inst5|pres_state
+ 10. Logic Cells Representing Combinational Loops
+ 11. General Register Statistics
+ 12. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 13. Source assignments for my_rom_2k_16:inst44|altsyncram:altsyncram_component|altsyncram_ob71:auto_generated
+ 14. Parameter Settings for User Entity Instance: my_rom_2k_16:inst44|altsyncram:altsyncram_component
+ 15. Parameter Settings for User Entity Instance: stack:inst6
+ 16. Parameter Settings for User Entity Instance: port_io:inst46
+ 17. Parameter Settings for User Entity Instance: port_io:inst45
+ 18. Parameter Settings for User Entity Instance: BUSMUX:inst16
+ 19. altsyncram Parameter Settings by Entity Instance
+ 20. Analysis & Synthesis Messages
 
 
 
@@ -42,18 +51,18 @@ applicable agreement for further details.
 +-----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                      ;
 +------------------------------------+----------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Thu Dec 18 13:51:18 2025        ;
+; Analysis & Synthesis Status        ; Successful - Thu Dec 18 22:41:52 2025        ;
 ; Quartus II Version                 ; 9.1 Build 350 03/24/2010 SP 2 SJ Web Edition ;
 ; Revision Name                      ; CPU-PUC252                                   ;
-; Top-level Entity Name              ; stack                                        ;
+; Top-level Entity Name              ; CPU-PUC252                                   ;
 ; Family                             ; Cyclone II                                   ;
-; Total logic elements               ; 332                                          ;
-;     Total combinational functions  ; 156                                          ;
-;     Dedicated logic registers      ; 192                                          ;
-; Total registers                    ; 192                                          ;
-; Total pins                         ; 26                                           ;
+; Total logic elements               ; 8,063                                        ;
+;     Total combinational functions  ; 3,734                                        ;
+;     Dedicated logic registers      ; 4,369                                        ;
+; Total registers                    ; 4369                                         ;
+; Total pins                         ; 65                                           ;
 ; Total virtual pins                 ; 0                                            ;
-; Total memory bits                  ; 0                                            ;
+; Total memory bits                  ; 32,768                                       ;
 ; Embedded Multiplier 9-bit elements ; 0                                            ;
 ; Total PLLs                         ; 0                                            ;
 +------------------------------------+----------------------------------------------+
@@ -65,7 +74,7 @@ applicable agreement for further details.
 ; Option                                                                     ; Setting            ; Default Value      ;
 +----------------------------------------------------------------------------+--------------------+--------------------+
 ; Device                                                                     ; EP2C35F672C6       ;                    ;
-; Top-level entity name                                                      ; stack              ; CPU-PUC252         ;
+; Top-level entity name                                                      ; CPU-PUC252         ; CPU-PUC252         ;
 ; Family name                                                                ; Cyclone II         ; Stratix II         ;
 ; Type of Retiming Performed During Resynthesis                              ; Full               ;                    ;
 ; Resynthesis Optimization Effort                                            ; Normal             ;                    ;
@@ -152,52 +161,117 @@ Parallel compilation was disabled, but you have multiple processors available. E
 +----------------------------+--------+
 
 
-+-------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Source Files Read                                                                                              ;
-+----------------------------------+-----------------+-----------------+--------------------------------------------------------------+
-; File Name with User-Entered Path ; Used in Netlist ; File Type       ; File Name with Absolute Path                                 ;
-+----------------------------------+-----------------+-----------------+--------------------------------------------------------------+
-; stack/stack.vhd                  ; yes             ; User VHDL File  ; C:/Users/rafae/OneDrive/Documents/CPU-PUC252/stack/stack.vhd ;
-+----------------------------------+-----------------+-----------------+--------------------------------------------------------------+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                 ;
++----------------------------------+-----------------+----------------------------------------+--------------------------------------------------------------------------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                              ; File Name with Absolute Path                                             ;
++----------------------------------+-----------------+----------------------------------------+--------------------------------------------------------------------------+
+; alu/alu.vhd                      ; yes             ; User VHDL File                         ; C:/Users/rafae/OneDrive/Documents/CPU-PUC252/alu/alu.vhd                 ;
+; CPU-PUC252.bdf                   ; yes             ; User Block Diagram/Schematic File      ; C:/Users/rafae/OneDrive/Documents/CPU-PUC252/CPU-PUC252.bdf              ;
+; ram/ram.vhd                      ; yes             ; User VHDL File                         ; C:/Users/rafae/OneDrive/Documents/CPU-PUC252/ram/ram.vhd                 ;
+; program_cnt/program_cnt.vhd      ; yes             ; User VHDL File                         ; C:/Users/rafae/OneDrive/Documents/CPU-PUC252/program_cnt/program_cnt.vhd ;
+; status_reg/status_reg.vhd        ; yes             ; User VHDL File                         ; C:/Users/rafae/OneDrive/Documents/CPU-PUC252/status_reg/status_reg.vhd   ;
+; reg_bank/reg_bank.vhd            ; yes             ; User VHDL File                         ; C:/Users/rafae/OneDrive/Documents/CPU-PUC252/reg_bank/reg_bank.vhd       ;
+; control/control.vhd              ; yes             ; User VHDL File                         ; C:/Users/rafae/OneDrive/Documents/CPU-PUC252/control/control.vhd         ;
+; stack/stack.vhd                  ; yes             ; User VHDL File                         ; C:/Users/rafae/OneDrive/Documents/CPU-PUC252/stack/stack.vhd             ;
+; port_io/port_io.vhd              ; yes             ; User VHDL File                         ; C:/Users/rafae/OneDrive/Documents/CPU-PUC252/port_io/port_io.vhd         ;
+; addr_mux/addr_mux.vhd            ; yes             ; User VHDL File                         ; C:/Users/rafae/OneDrive/Documents/CPU-PUC252/addr_mux/addr_mux.vhd       ;
+; my_rom_2k_16.vhd                 ; yes             ; Auto-Found Wizard-Generated File       ; C:/Users/rafae/OneDrive/Documents/CPU-PUC252/my_rom_2k_16.vhd            ;
+; altsyncram.tdf                   ; yes             ; Megafunction                           ; c:/altera/altera/91sp2/quartus/libraries/megafunctions/altsyncram.tdf    ;
+; db/altsyncram_ob71.tdf           ; yes             ; Auto-Generated Megafunction            ; C:/Users/rafae/OneDrive/Documents/CPU-PUC252/db/altsyncram_ob71.tdf      ;
+; program.mif                      ; yes             ; Auto-Found Memory Initialization File  ; C:/Users/rafae/OneDrive/Documents/CPU-PUC252/program.mif                 ;
+; busmux.tdf                       ; yes             ; Megafunction                           ; c:/altera/altera/91sp2/quartus/libraries/megafunctions/busmux.tdf        ;
+; lpm_mux.tdf                      ; yes             ; Megafunction                           ; c:/altera/altera/91sp2/quartus/libraries/megafunctions/lpm_mux.tdf       ;
+; db/mux_smc.tdf                   ; yes             ; Auto-Generated Megafunction            ; C:/Users/rafae/OneDrive/Documents/CPU-PUC252/db/mux_smc.tdf              ;
++----------------------------------+-----------------+----------------------------------------+--------------------------------------------------------------------------+
 
 
-+------------------------------------------------------+
-; Analysis & Synthesis Resource Usage Summary          ;
-+---------------------------------------------+--------+
-; Resource                                    ; Usage  ;
-+---------------------------------------------+--------+
-; Estimated Total logic elements              ; 332    ;
-;                                             ;        ;
-; Total combinational functions               ; 156    ;
-; Logic element usage by number of LUT inputs ;        ;
-;     -- 4 input functions                    ; 146    ;
-;     -- 3 input functions                    ; 2      ;
-;     -- <=2 input functions                  ; 8      ;
-;                                             ;        ;
-; Logic elements by mode                      ;        ;
-;     -- normal mode                          ; 152    ;
-;     -- arithmetic mode                      ; 4      ;
-;                                             ;        ;
-; Total registers                             ; 192    ;
-;     -- Dedicated logic registers            ; 192    ;
-;     -- I/O registers                        ; 0      ;
-;                                             ;        ;
-; I/O pins                                    ; 26     ;
-; Maximum fan-out node                        ; clk_in ;
-; Maximum fan-out                             ; 192    ;
-; Total fan-out                               ; 1393   ;
-; Average fan-out                             ; 3.72   ;
-+---------------------------------------------+--------+
++-----------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary         ;
++---------------------------------------------+-------+
+; Resource                                    ; Usage ;
++---------------------------------------------+-------+
+; Estimated Total logic elements              ; 8,063 ;
+;                                             ;       ;
+; Total combinational functions               ; 3734  ;
+; Logic element usage by number of LUT inputs ;       ;
+;     -- 4 input functions                    ; 3599  ;
+;     -- 3 input functions                    ; 103   ;
+;     -- <=2 input functions                  ; 32    ;
+;                                             ;       ;
+; Logic elements by mode                      ;       ;
+;     -- normal mode                          ; 3696  ;
+;     -- arithmetic mode                      ; 38    ;
+;                                             ;       ;
+; Total registers                             ; 4369  ;
+;     -- Dedicated logic registers            ; 4369  ;
+;     -- I/O registers                        ; 0     ;
+;                                             ;       ;
+; I/O pins                                    ; 65    ;
+; Total memory bits                           ; 32768 ;
+; Maximum fan-out node                        ; clk   ;
+; Maximum fan-out                             ; 4385  ;
+; Total fan-out                               ; 32532 ;
+; Average fan-out                             ; 3.98  ;
++---------------------------------------------+-------+
 
 
-+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Resource Utilization by Entity                                                                                                                         ;
-+----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------+--------------+
-; Compilation Hierarchy Node ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name ; Library Name ;
-+----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------+--------------+
-; |stack                     ; 156 (156)         ; 192 (192)    ; 0           ; 0            ; 0       ; 0         ; 26   ; 0            ; |stack              ; work         ;
-+----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------+--------------+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                   ;
++-------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------+--------------+
+; Compilation Hierarchy Node                ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                            ; Library Name ;
++-------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------+--------------+
+; |CPU-PUC252                               ; 3734 (33)         ; 4369 (0)     ; 32768       ; 0            ; 0       ; 0         ; 65   ; 0            ; |CPU-PUC252                                                                                    ; work         ;
+;    |addr_mux:inst20|                      ; 19 (19)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |CPU-PUC252|addr_mux:inst20                                                                    ;              ;
+;    |alu:inst|                             ; 120 (120)         ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |CPU-PUC252|alu:inst                                                                           ; work         ;
+;    |busmux:inst16|                        ; 24 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |CPU-PUC252|busmux:inst16                                                                      ;              ;
+;       |lpm_mux:$00000|                    ; 24 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |CPU-PUC252|busmux:inst16|lpm_mux:$00000                                                       ;              ;
+;          |mux_smc:auto_generated|         ; 24 (24)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |CPU-PUC252|busmux:inst16|lpm_mux:$00000|mux_smc:auto_generated                                ;              ;
+;    |control:inst5|                        ; 24 (24)           ; 3 (3)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |CPU-PUC252|control:inst5                                                                      ; work         ;
+;    |my_rom_2k_16:inst44|                  ; 0 (0)             ; 0 (0)        ; 32768       ; 0            ; 0       ; 0         ; 0    ; 0            ; |CPU-PUC252|my_rom_2k_16:inst44                                                                ; work         ;
+;       |altsyncram:altsyncram_component|   ; 0 (0)             ; 0 (0)        ; 32768       ; 0            ; 0       ; 0         ; 0    ; 0            ; |CPU-PUC252|my_rom_2k_16:inst44|altsyncram:altsyncram_component                                ; work         ;
+;          |altsyncram_ob71:auto_generated| ; 0 (0)             ; 0 (0)        ; 32768       ; 0            ; 0       ; 0         ; 0    ; 0            ; |CPU-PUC252|my_rom_2k_16:inst44|altsyncram:altsyncram_component|altsyncram_ob71:auto_generated ; work         ;
+;    |port_io:inst45|                       ; 15 (15)           ; 16 (16)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |CPU-PUC252|port_io:inst45                                                                     ;              ;
+;    |port_io:inst46|                       ; 14 (14)           ; 16 (16)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |CPU-PUC252|port_io:inst46                                                                     ;              ;
+;    |program_cnt:inst2|                    ; 23 (23)           ; 11 (11)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |CPU-PUC252|program_cnt:inst2                                                                  ; work         ;
+;    |ram:inst1|                            ; 3274 (3274)       ; 4096 (4096)  ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |CPU-PUC252|ram:inst1                                                                          ;              ;
+;    |reg_bank:inst4|                       ; 20 (20)           ; 32 (32)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |CPU-PUC252|reg_bank:inst4                                                                     ; work         ;
+;    |stack:inst6|                          ; 157 (157)         ; 192 (192)    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |CPU-PUC252|stack:inst6                                                                        ;              ;
+;    |status_reg:inst3|                     ; 11 (11)           ; 3 (3)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |CPU-PUC252|status_reg:inst3                                                                   ;              ;
++-------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                              ;
++-----------------------------------------------------------------------------------------------+------+------+--------------+--------------+--------------+--------------+-------+-------------+
+; Name                                                                                          ; Type ; Mode ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size  ; MIF         ;
++-----------------------------------------------------------------------------------------------+------+------+--------------+--------------+--------------+--------------+-------+-------------+
+; my_rom_2k_16:inst44|altsyncram:altsyncram_component|altsyncram_ob71:auto_generated|ALTSYNCRAM ; AUTO ; ROM  ; 2048         ; 16           ; --           ; --           ; 32768 ; program.mif ;
++-----------------------------------------------------------------------------------------------+------+------+--------------+--------------+--------------+--------------+-------+-------------+
+
+
+Encoding Type:  One-Hot
++----------------------------------------------------------------------------------------------+
+; State Machine - |CPU-PUC252|control:inst5|pres_state                                         ;
++--------------------------+--------------------+--------------------------+-------------------+
+; Name                     ; pres_state.st_exec ; pres_state.st_fetch_only ; pres_state.st_rst ;
++--------------------------+--------------------+--------------------------+-------------------+
+; pres_state.st_rst        ; 0                  ; 0                        ; 0                 ;
+; pres_state.st_fetch_only ; 0                  ; 1                        ; 1                 ;
+; pres_state.st_exec       ; 1                  ; 0                        ; 1                 ;
++--------------------------+--------------------+--------------------------+-------------------+
+
+
++------------------------------------------------------------+
+; Logic Cells Representing Combinational Loops               ;
++--------------------------------------------------------+---+
+; Logic Cell Name                                        ;   ;
++--------------------------------------------------------+---+
+; control:inst5|next_state~3                             ;   ;
+; Number of logic cells representing combinational loops ; 1 ;
++--------------------------------------------------------+---+
+Note: All cells listed above may not be present at the end of synthesis due to various synthesis optimizations.
 
 
 +------------------------------------------------------+
@@ -205,35 +279,161 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 192   ;
+; Total registers                              ; 4369  ;
 ; Number of registers using Synchronous Clear  ; 0     ;
-; Number of registers using Synchronous Load   ; 5     ;
-; Number of registers using Asynchronous Clear ; 192   ;
+; Number of registers using Synchronous Load   ; 16    ;
+; Number of registers using Asynchronous Clear ; 4369  ;
 ; Number of registers using Asynchronous Load  ; 0     ;
-; Number of registers using Clock Enable       ; 192   ;
+; Number of registers using Clock Enable       ; 4363  ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
 
 
-+------------------------------------------------------------------------------------------------------------------------------------------+
-; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                           ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
-; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
-; 4:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |stack|top[0]              ;
-; 16:1               ; 11 bits   ; 110 LEs       ; 110 LEs              ; 0 LEs                  ; Yes        ; |stack|dout[0]             ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                               ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                     ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------------------+
+; 4:1                ; 11 bits   ; 22 LEs        ; 22 LEs               ; 0 LEs                  ; Yes        ; |CPU-PUC252|program_cnt:inst2|pc_reg[0]                                        ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |CPU-PUC252|stack:inst6|top[4]                                                 ;
+; 16:1               ; 11 bits   ; 110 LEs       ; 110 LEs              ; 0 LEs                  ; Yes        ; |CPU-PUC252|stack:inst6|dout[0]                                                ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |CPU-PUC252|control:inst5|next_state                                           ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |CPU-PUC252|control:inst5|alu_op[3]                                            ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CPU-PUC252|reg_bank:inst4|Mux1                                                ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; No         ; |CPU-PUC252|control:inst5|r_nwr                                                ;
+; 5:1                ; 8 bits    ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |CPU-PUC252|busmux:inst16|lpm_mux:$00000|mux_smc:auto_generated|result_node[2] ;
+; 15:1               ; 6 bits    ; 60 LEs        ; 36 LEs               ; 24 LEs                 ; No         ; |CPU-PUC252|alu:inst|r_out[6]                                                  ;
+; 512:1              ; 8 bits    ; 2728 LEs      ; 2728 LEs             ; 0 LEs                  ; No         ; |CPU-PUC252|ram:inst1|Mux7                                                     ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------------------+
 
 
-+-----------------------------------------------------------------------+
-; Parameter Settings for User Entity Instance: Top-level Entity: |stack ;
-+----------------+-------+----------------------------------------------+
-; Parameter Name ; Value ; Type                                         ;
-+----------------+-------+----------------------------------------------+
-; ADDR_W         ; 11    ; Signed Integer                               ;
-; DEPTH          ; 16    ; Signed Integer                               ;
-+----------------+-------+----------------------------------------------+
++-----------------------------------------------------------------------------------------------------------+
+; Source assignments for my_rom_2k_16:inst44|altsyncram:altsyncram_component|altsyncram_ob71:auto_generated ;
++---------------------------------+--------------------+------+---------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                          ;
++---------------------------------+--------------------+------+---------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                           ;
++---------------------------------+--------------------+------+---------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: my_rom_2k_16:inst44|altsyncram:altsyncram_component ;
++------------------------------------+----------------------+--------------------------------------+
+; Parameter Name                     ; Value                ; Type                                 ;
++------------------------------------+----------------------+--------------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                              ;
+; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                           ;
+; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                         ;
+; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                         ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE                       ;
+; WIDTH_BYTEENA                      ; 1                    ; Untyped                              ;
+; OPERATION_MODE                     ; ROM                  ; Untyped                              ;
+; WIDTH_A                            ; 16                   ; Signed Integer                       ;
+; WIDTHAD_A                          ; 11                   ; Signed Integer                       ;
+; NUMWORDS_A                         ; 2048                 ; Signed Integer                       ;
+; OUTDATA_REG_A                      ; CLOCK0               ; Untyped                              ;
+; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                              ;
+; OUTDATA_ACLR_A                     ; NONE                 ; Untyped                              ;
+; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                              ;
+; INDATA_ACLR_A                      ; NONE                 ; Untyped                              ;
+; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                              ;
+; WIDTH_B                            ; 1                    ; Untyped                              ;
+; WIDTHAD_B                          ; 1                    ; Untyped                              ;
+; NUMWORDS_B                         ; 1                    ; Untyped                              ;
+; INDATA_REG_B                       ; CLOCK1               ; Untyped                              ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                              ;
+; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                              ;
+; ADDRESS_REG_B                      ; CLOCK1               ; Untyped                              ;
+; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                              ;
+; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                              ;
+; INDATA_ACLR_B                      ; NONE                 ; Untyped                              ;
+; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                              ;
+; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                              ;
+; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                              ;
+; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                              ;
+; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                              ;
+; WIDTH_BYTEENA_A                    ; 1                    ; Signed Integer                       ;
+; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                              ;
+; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                              ;
+; BYTE_SIZE                          ; 8                    ; Untyped                              ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE            ; Untyped                              ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ ; Untyped                              ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                              ;
+; INIT_FILE                          ; program.mif          ; Untyped                              ;
+; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                              ;
+; MAXIMUM_DEPTH                      ; 0                    ; Untyped                              ;
+; CLOCK_ENABLE_INPUT_A               ; BYPASS               ; Untyped                              ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                              ;
+; CLOCK_ENABLE_OUTPUT_A              ; BYPASS               ; Untyped                              ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                              ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                              ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                              ;
+; ENABLE_ECC                         ; FALSE                ; Untyped                              ;
+; DEVICE_FAMILY                      ; Cyclone II           ; Untyped                              ;
+; CBXI_PARAMETER                     ; altsyncram_ob71      ; Untyped                              ;
++------------------------------------+----------------------+--------------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: stack:inst6 ;
++----------------+-------+---------------------------------+
+; Parameter Name ; Value ; Type                            ;
++----------------+-------+---------------------------------+
+; ADDR_W         ; 11    ; Signed Integer                  ;
+; DEPTH          ; 16    ; Signed Integer                  ;
++----------------+-------+---------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: port_io:inst46 ;
++----------------+-------+------------------------------------+
+; Parameter Name ; Value ; Type                               ;
++----------------+-------+------------------------------------+
+; base_addr      ; 02    ; Unsigned Hexadecimal               ;
++----------------+-------+------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: port_io:inst45 ;
++----------------+-------+------------------------------------+
+; Parameter Name ; Value ; Type                               ;
++----------------+-------+------------------------------------+
+; base_addr      ; 00    ; Unsigned Hexadecimal               ;
++----------------+-------+------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: BUSMUX:inst16 ;
++----------------+-------+-----------------------------------+
+; Parameter Name ; Value ; Type                              ;
++----------------+-------+-----------------------------------+
+; WIDTH          ; 8     ; Untyped                           ;
++----------------+-------+-----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------+
+; altsyncram Parameter Settings by Entity Instance                                                ;
++-------------------------------------------+-----------------------------------------------------+
+; Name                                      ; Value                                               ;
++-------------------------------------------+-----------------------------------------------------+
+; Number of entity instances                ; 1                                                   ;
+; Entity Instance                           ; my_rom_2k_16:inst44|altsyncram:altsyncram_component ;
+;     -- OPERATION_MODE                     ; ROM                                                 ;
+;     -- WIDTH_A                            ; 16                                                  ;
+;     -- NUMWORDS_A                         ; 2048                                                ;
+;     -- OUTDATA_REG_A                      ; CLOCK0                                              ;
+;     -- WIDTH_B                            ; 1                                                   ;
+;     -- NUMWORDS_B                         ; 1                                                   ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                              ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                        ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                                ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                           ;
++-------------------------------------------+-----------------------------------------------------+
 
 
 +-------------------------------+
@@ -242,7 +442,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus II Analysis & Synthesis
     Info: Version 9.1 Build 350 03/24/2010 Service Pack 2 SJ Web Edition
-    Info: Processing started: Thu Dec 18 13:51:17 2025
+    Info: Processing started: Thu Dec 18 22:41:40 2025
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off CPU-PUC252 -c CPU-PUC252
 Info: Found 2 design units, including 1 entities, in source file alu/alu.vhd
     Info: Found design unit 1: alu-arch
@@ -270,15 +470,86 @@ Info: Found 2 design units, including 1 entities, in source file control/control
 Info: Found 2 design units, including 1 entities, in source file stack/stack.vhd
     Info: Found design unit 1: stack-rtl
     Info: Found entity 1: stack
-Info: Elaborating entity "stack" for the top level hierarchy
-Info: Implemented 358 device resources after synthesis - the final resource count might be different
-    Info: Implemented 15 input pins
-    Info: Implemented 11 output pins
-    Info: Implemented 332 logic cells
-Info: Quartus II Analysis & Synthesis was successful. 0 errors, 0 warnings
-    Info: Peak virtual memory: 249 megabytes
-    Info: Processing ended: Thu Dec 18 13:51:18 2025
-    Info: Elapsed time: 00:00:01
-    Info: Total CPU time (on all processors): 00:00:02
+Info: Found 2 design units, including 1 entities, in source file port_io/port_io.vhd
+    Info: Found design unit 1: port_io-rtl
+    Info: Found entity 1: port_io
+Info: Found 2 design units, including 1 entities, in source file addr_mux/addr_mux.vhd
+    Info: Found design unit 1: addr_mux-arch
+    Info: Found entity 1: addr_mux
+Info: Elaborating entity "CPU-PUC252" for the top level hierarchy
+Warning: Pin "pin_name39" is missing source
+Warning: Pin "pin_name40" is missing source
+Info: Elaborating entity "status_reg" for hierarchy "status_reg:inst3"
+Info: Elaborating entity "alu" for hierarchy "alu:inst"
+Warning (10492): VHDL Process Statement warning at alu.vhd(74): signal "aux9" is read inside the Process Statement but isn't in the Process Statement's sensitivity list
+Warning (10492): VHDL Process Statement warning at alu.vhd(75): signal "aux9" is read inside the Process Statement but isn't in the Process Statement's sensitivity list
+Warning (10492): VHDL Process Statement warning at alu.vhd(80): signal "r" is read inside the Process Statement but isn't in the Process Statement's sensitivity list
+Warning (10492): VHDL Process Statement warning at alu.vhd(88): signal "r" is read inside the Process Statement but isn't in the Process Statement's sensitivity list
+Warning (10492): VHDL Process Statement warning at alu.vhd(136): signal "r" is read inside the Process Statement but isn't in the Process Statement's sensitivity list
+Info: Elaborating entity "reg_bank" for hierarchy "reg_bank:inst4"
+Info: Elaborating entity "control" for hierarchy "control:inst5"
+Warning (10036): Verilog HDL or VHDL warning at control.vhd(121): object "is_shift_rot" assigned a value but never read
+Warning (10492): VHDL Process Statement warning at control.vhd(330): signal "next_state" is read inside the Process Statement but isn't in the Process Statement's sensitivity list
+Warning: Using design file my_rom_2k_16.vhd, which is not specified as a design file for the current project, but contains definitions for 2 design units and 1 entities in project
+    Info: Found design unit 1: my_rom_2k_16-SYN
+    Info: Found entity 1: my_rom_2k_16
+Info: Elaborating entity "my_rom_2k_16" for hierarchy "my_rom_2k_16:inst44"
+Info: Elaborating entity "altsyncram" for hierarchy "my_rom_2k_16:inst44|altsyncram:altsyncram_component"
+Info: Elaborated megafunction instantiation "my_rom_2k_16:inst44|altsyncram:altsyncram_component"
+Info: Instantiated megafunction "my_rom_2k_16:inst44|altsyncram:altsyncram_component" with the following parameter:
+    Info: Parameter "clock_enable_input_a" = "BYPASS"
+    Info: Parameter "clock_enable_output_a" = "BYPASS"
+    Info: Parameter "init_file" = "program.mif"
+    Info: Parameter "intended_device_family" = "Cyclone II"
+    Info: Parameter "lpm_hint" = "ENABLE_RUNTIME_MOD=NO"
+    Info: Parameter "lpm_type" = "altsyncram"
+    Info: Parameter "numwords_a" = "2048"
+    Info: Parameter "operation_mode" = "ROM"
+    Info: Parameter "outdata_aclr_a" = "NONE"
+    Info: Parameter "outdata_reg_a" = "CLOCK0"
+    Info: Parameter "widthad_a" = "11"
+    Info: Parameter "width_a" = "16"
+    Info: Parameter "width_byteena_a" = "1"
+Info: Found 1 design units, including 1 entities, in source file db/altsyncram_ob71.tdf
+    Info: Found entity 1: altsyncram_ob71
+Info: Elaborating entity "altsyncram_ob71" for hierarchy "my_rom_2k_16:inst44|altsyncram:altsyncram_component|altsyncram_ob71:auto_generated"
+Info: Elaborating entity "program_cnt" for hierarchy "program_cnt:inst2"
+Info: Elaborating entity "stack" for hierarchy "stack:inst6"
+Info: Elaborating entity "ram" for hierarchy "ram:inst1"
+Info: Elaborating entity "addr_mux" for hierarchy "addr_mux:inst20"
+Info: Elaborating entity "port_io" for hierarchy "port_io:inst46"
+Info: Elaborating entity "port_io" for hierarchy "port_io:inst45"
+Info: Elaborating entity "BUSMUX" for hierarchy "BUSMUX:inst16"
+Info: Elaborated megafunction instantiation "BUSMUX:inst16"
+Info: Instantiated megafunction "BUSMUX:inst16" with the following parameter:
+    Info: Parameter "WIDTH" = "8"
+Info: Elaborating entity "lpm_mux" for hierarchy "BUSMUX:inst16|lpm_mux:$00000"
+Info: Elaborated megafunction instantiation "BUSMUX:inst16|lpm_mux:$00000", which is child of megafunction instantiation "BUSMUX:inst16"
+Info: Found 1 design units, including 1 entities, in source file db/mux_smc.tdf
+    Info: Found entity 1: mux_smc
+Info: Elaborating entity "mux_smc" for hierarchy "BUSMUX:inst16|lpm_mux:$00000|mux_smc:auto_generated"
+Warning: Tri-state node(s) do not directly drive top-level pin(s)
+    Warning: Converted the fan-out from the tri-state buffer "inst21[6]" to the node "reg_bank:inst4|regf[0][6]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "inst21[7]" to the node "reg_bank:inst4|regf[0][7]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "inst21[0]" to the node "reg_bank:inst4|regf[0][0]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "inst21[5]" to the node "reg_bank:inst4|regf[0][5]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "inst21[4]" to the node "reg_bank:inst4|regf[0][4]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "inst21[3]" to the node "reg_bank:inst4|regf[0][3]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "inst21[2]" to the node "reg_bank:inst4|regf[0][2]" into an OR gate
+    Warning: Converted the fan-out from the tri-state buffer "inst21[1]" to the node "reg_bank:inst4|regf[0][1]" into an OR gate
+Warning: Output pins are stuck at VCC or GND
+    Warning (13410): Pin "pin_name39" is stuck at GND
+    Warning (13410): Pin "pin_name40" is stuck at GND
+Info: Implemented 8153 device resources after synthesis - the final resource count might be different
+    Info: Implemented 2 input pins
+    Info: Implemented 47 output pins
+    Info: Implemented 16 bidirectional pins
+    Info: Implemented 8072 logic cells
+    Info: Implemented 16 RAM segments
+Info: Quartus II Analysis & Synthesis was successful. 0 errors, 22 warnings
+    Info: Peak virtual memory: 270 megabytes
+    Info: Processing ended: Thu Dec 18 22:41:53 2025
+    Info: Elapsed time: 00:00:13
+    Info: Total CPU time (on all processors): 00:00:15
 
 

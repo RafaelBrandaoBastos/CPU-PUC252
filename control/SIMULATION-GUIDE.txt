@@ -1,0 +1,153 @@
+============================================================
+SIMULAÇÃO DO MÓDULO DE CONTROLE (CPU252)
+ESPECIFICAÇÕES E VETORES DE TESTE (BINÁRIO)
+============================================================
+
+Formato opcode[15..14]:
+
+00 — ULA reg–reg
+01 — ULA imediato / 1 registrador
+10 — Memória / E/S
+11 — Desvios / Pilha
+
+Memória / E/S (formato 10):
+- 1000xxxx → LDM
+- 1001xxxx → STM
+- 1010xxxx → INP
+- 1011xxxx → OUT
+
+ULA (exemplos usados):
+- 0100xxxx → MOVI
+- 0010xxxx → ADD
+
+------------------------------------------------------------
+LISTA DE MOMENTOS DE TESTE
+------------------------------------------------------------
+
+MOMENTO 1 (0–20 ns) — RESET ATIVO
+--------------------------------
+COLOCAR:
+  clk   = 0 → 1 em 10 ns
+  nrst  = 0
+  opcode = 00000000
+  c_flag = 0
+  z_flag = 0
+  v_flag = 0
+
+ESPERADO (após 10 ns):
+  reg_wr_ena     = 0
+  mem_en         = 0
+  io_en          = 0
+  stack_push     = 0
+  stack_pop      = 0
+  pc_ctrl        = 00
+
+------------------------------------------------------------
+
+MOMENTO 2 (20–40 ns) — FETCH_ONLY (APÓS RESET)
+----------------------------------------------
+COLOCAR:
+  nrst   = 1
+  opcode = 00000000
+
+ESPERADO (após 30 ns):
+  pc_ctrl        = 01   (incrementa PC)
+  reg_wr_ena     = 0
+  mem_en         = 0
+  io_en          = 0
+
+------------------------------------------------------------
+
+MOMENTO 3 (40–60 ns) — OUT (ESCRITA EM E/S)
+------------------------------------------
+COLOCAR:
+  opcode = 10110000   (OUT)
+
+ESPERADO (após 50 ns):
+  io_en          = 1
+  r_nwr          = 0   (escrita)
+  reg_a_on_dbus  = 1
+  reg_wr_ena     = 0
+  mem_en         = 0
+  pc_ctrl        = 01
+
+------------------------------------------------------------
+
+MOMENTO 4 (60–80 ns) — INP (LEITURA DE E/S)
+------------------------------------------
+COLOCAR:
+  opcode = 10100000   (INP)
+
+ESPERADO (após 70 ns):
+  io_en          = 1
+  r_nwr          = 1   (leitura)
+  reg_wr_ena     = 1
+  reg_a_on_dbus  = 0
+  mem_en         = 0
+  pc_ctrl        = 01
+
+------------------------------------------------------------
+
+MOMENTO 5 (80–100 ns) — STM (ESCRITA EM MEMÓRIA)
+-----------------------------------------------
+COLOCAR:
+  opcode = 10010000   (STM)
+
+ESPERADO (após 90 ns):
+  mem_en         = 1
+  r_nwr          = 0   (escrita)
+  reg_a_on_dbus  = 1
+  reg_wr_ena     = 0
+  io_en          = 0
+  pc_ctrl        = 01
+
+------------------------------------------------------------
+
+MOMENTO 6 (100–120 ns) — LDM (LEITURA DE MEMÓRIA)
+------------------------------------------------
+COLOCAR:
+  opcode = 10000000   (LDM)
+
+ESPERADO (após 110 ns):
+  mem_en         = 1
+  r_nwr          = 1   (leitura)
+  reg_wr_ena     = 1
+  reg_a_on_dbus  = 0
+  io_en          = 0
+  pc_ctrl        = 01
+
+------------------------------------------------------------
+
+MOMENTO 7 (120–140 ns) — MOVI (ULA + IMEDIATO)
+---------------------------------------------
+COLOCAR:
+  opcode = 01000000   (MOVI)
+
+ESPERADO (após 130 ns):
+  alu_on_dbus    = 1
+  alu_bin_sel   = 1   (imediato)
+  reg_wr_ena    = 1
+  z_flag_wr_ena = 1
+  c_flag_wr_ena = 1
+  v_flag_wr_ena = 0
+  pc_ctrl       = 01
+
+------------------------------------------------------------
+
+MOMENTO 8 (140–160 ns) — ADD (ULA REG–REG)
+-----------------------------------------
+COLOCAR:
+  opcode = 00100000   (ADD)
+
+ESPERADO (após 150 ns):
+  alu_on_dbus    = 1
+  alu_bin_sel   = 0
+  reg_wr_ena    = 1
+  c_flag_wr_ena = 1
+  z_flag_wr_ena = 1
+  v_flag_wr_ena = 1
+  pc_ctrl       = 01
+
+------------------------------------------------------------
+FIM DA SIMULAÇÃO
+------------------------------------------------------------
